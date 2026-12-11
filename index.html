@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,17 +41,23 @@
 
   img { max-width: 100%; display: block; }
 
-  /* ===== ENVELOPE OPENING SCREEN ===== */
+  /* ===== ENVELOPE OPENING SCREEN — UPDATED TO MATCH REFERENCE ===== */
   .envelope-screen {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: linear-gradient(135deg, #F5F0E8 0%, #EDE5D8 100%);
+    background: #F8F6F1;
+    /* Textured paper effect */
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,0.02) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(0,0,0,0.02) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     transition: opacity 1.2s ease, visibility 1.2s ease;
+    overflow: hidden;
   }
 
   .envelope-screen.hidden {
@@ -61,205 +66,171 @@
     pointer-events: none;
   }
 
-  .envelope {
+  .envelope-container {
     position: relative;
-    width: 380px;
-    height: 520px;
-    max-width: 90vw;
-    perspective: 1200px;
+    width: 100%;
+    max-width: 500px;
+    height: 100vh;
+    max-height: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 20px 80px;
   }
 
-  .envelope-body {
+  /* ===== CREST/MONOGRAM AT TOP ===== */
+  .crest-container {
+    position: relative;
+    width: 280px;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: crestFadeIn 1.5s ease 0.3s forwards;
+  }
+
+  @keyframes crestFadeIn {
+    to { opacity: 1; }
+  }
+
+  .crest-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ===== WAX SEAL IN MIDDLE ===== */
+  .wax-seal-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 40px 0;
+  }
+
+  .wax-seal {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, 
+      #8B7355 0%, 
+      #6B5A45 30%, 
+      #4A3F35 60%, 
+      #2C2520 100%);
+    box-shadow: 
+      0 15px 40px rgba(0,0,0,0.4),
+      0 5px 15px rgba(0,0,0,0.3),
+      inset 0 -8px 20px rgba(0,0,0,0.5),
+      inset 0 8px 20px rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 1s ease;
+    cursor: pointer;
+  }
+
+  /* Wax seal drip effect */
+  .wax-seal::before {
+    content: '';
     position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, #F5F0E8 0%, #EDE5D8 100%);
-    border: 1px solid rgba(201, 169, 110, 0.3);
-    border-radius: 4px;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.15), inset 0 0 60px rgba(201, 169, 110, 0.08);
-    overflow: hidden;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 30px;
+    background: radial-gradient(ellipse at center, 
+      #6B5A45 0%, 
+      #4A3F35 100%);
+    border-radius: 50%;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
   }
 
-  /* Envelope flap (top triangle) */
+  .wax-seal::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    width: 40px;
+    height: 25px;
+    background: radial-gradient(ellipse at center, 
+      #8B7355 0%, 
+      #6B5A45 100%);
+    border-radius: 50%;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  }
+
+  /* Floral pattern inside seal */
+  .seal-pattern {
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, 
+      rgba(255,255,255,0.05) 0%, 
+      transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .seal-pattern svg {
+    width: 80%;
+    height: 80%;
+    opacity: 0.3;
+  }
+
+  .envelope.open .wax-seal {
+    transform: scale(0.8) rotate(180deg);
+    opacity: 0;
+  }
+
+  /* ===== TAP TO OPEN BUTTON ===== */
+  .tap-to-open {
+    padding: 16px 48px;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--charcoal);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .tap-to-open:hover {
+    background: rgba(255,255,255,0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.7; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-3px); }
+  }
+
+  /* ===== ENVELOPE FLAP (subtle) ===== */
   .envelope-flap {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    height: 50%;
-    background: linear-gradient(180deg, #EDE5D8 0%, #E5DCC8 100%);
+    height: 40%;
+    background: linear-gradient(180deg, rgba(248,246,241,0.8) 0%, rgba(248,246,241,0.4) 100%);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     transform-origin: top;
     transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
-    z-index: 3;
-    border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+    z-index: 2;
+    pointer-events: none;
   }
 
   .envelope.open .envelope-flap {
     transform: rotateX(180deg);
-  }
-
-  /* Wax seal */
-  .wax-seal {
-    position: absolute;
-    top: 45%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90px;
-    height: 90px;
-    background: radial-gradient(circle at 35% 35%, #D41E2C 0%, #A01520 60%, #7A0F18 100%);
-    border-radius: 50%;
-    z-index: 4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 20px rgba(160, 21, 32, 0.4), inset 0 -4px 8px rgba(0,0,0,0.2), inset 0 4px 8px rgba(255,255,255,0.1);
-    transition: all 1s ease 0.3s;
-  }
-
-  .envelope.open .wax-seal {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5) rotate(180deg);
-  }
-
-  .wax-seal::before {
-    content: '';
-    position: absolute;
-    inset: 8px;
-    border: 2px solid rgba(255,255,255,0.3);
-    border-radius: 50%;
-  }
-
-  .wax-seal-initials {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 600;
-    color: var(--cream);
-    letter-spacing: 2px;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-  }
-
-  /* Stamp */
-  .stamp {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 70px;
-    height: 85px;
-    background: var(--white);
-    border: 1px solid rgba(0,0,0,0.1);
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  }
-
-  .stamp::before {
-    content: '';
-    position: absolute;
-    inset: 4px;
-    border: 1px dashed rgba(201, 169, 110, 0.4);
-  }
-
-  .stamp-image {
-    width: 50px;
-    height: 50px;
-    background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 100%);
-    border-radius: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 4px;
-  }
-
-  .stamp-image svg {
-    width: 28px;
-    height: 28px;
-    color: var(--white);
-  }
-
-  .stamp-value {
-    font-size: 9px;
-    letter-spacing: 1px;
-    color: var(--charcoal-soft);
-    font-weight: 600;
-  }
-
-  /* Envelope top initials */
-  .envelope-initials {
-    position: absolute;
-    top: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    font-weight: 500;
-    color: var(--charcoal);
-    letter-spacing: 8px;
-    z-index: 2;
-  }
-
-  /* Tap to open */
-  .tap-to-open {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 12px;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    color: var(--gold-dark);
-    z-index: 5;
-    animation: pulse 2s ease-in-out infinite;
-    font-weight: 500;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 0.6; transform: translateX(-50%) translateY(0); }
-    50% { opacity: 1; transform: translateX(-50%) translateY(-5px); }
-  }
-
-  /* Letter inside envelope */
-  .letter {
-    position: absolute;
-    top: 10%;
-    left: 5%;
-    right: 5%;
-    bottom: 10%;
-    background: var(--white);
-    border-radius: 2px;
-    z-index: 1;
-    transform: translateY(0);
-    transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1) 0.5s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  }
-
-  .envelope.open .letter {
-    transform: translateY(-120%);
-  }
-
-  .letter-content {
-    text-align: center;
-    padding: 40px;
-  }
-
-  .letter-initials {
-    font-family: 'Great Vibes', cursive;
-    font-size: 72px;
-    color: var(--gold);
-    margin-bottom: 16px;
-  }
-
-  .letter-text {
-    font-size: 14px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--charcoal-soft);
   }
 
   /* ===== MAIN INVITATION ===== */
@@ -959,40 +930,147 @@
 
     .rsvp-form { padding: 32px 24px; }
 
-    .envelope {
-      width: 320px;
-      height: 440px;
+    .crest-container {
+      width: 220px;
+      height: 260px;
+    }
+
+    .wax-seal-container {
+      width: 160px;
+      height: 160px;
+    }
+
+    .wax-seal {
+      width: 140px;
+      height: 140px;
     }
   }
 </style>
 </head>
 <body class="locked">
 
-<!-- ===== ENVELOPE OPENING SCREEN ===== -->
+<!-- ===== ENVELOPE OPENING SCREEN — UPDATED STYLE ===== -->
 <div class="envelope-screen" id="envelopeScreen">
-  <div class="envelope" id="envelope">
-    <div class="envelope-body">
-      <div class="letter">
-        <div class="letter-content">
-          <div class="letter-initials">S & E</div>
-          <div class="letter-text">You're Invited</div>
+  <div class="envelope-container" id="envelope">
+    
+    <!-- CREST/MONOGRAM AT TOP -->
+    <div class="crest-container">
+      <svg class="crest-svg" viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shield/Crest Shape -->
+        <path d="M140 20 C180 20, 220 40, 220 80 L220 180 C220 240, 180 280, 140 300 C100 280, 60 240, 60 180 L60 80 C60 40, 100 20, 140 20 Z" 
+              fill="none" 
+              stroke="#4A4A4A" 
+              stroke-width="2"/>
+        
+        <!-- Inner shield border -->
+        <path d="M140 30 C175 30, 210 48, 210 85 L210 178 C210 232, 175 268, 140 286 C105 268, 70 232, 70 178 L70 85 C70 48, 105 30, 140 30 Z" 
+              fill="none" 
+              stroke="#4A4A4A" 
+              stroke-width="1"
+              opacity="0.6"/>
+        
+        <!-- Laurel Wreath - Left Side -->
+        <g opacity="0.7">
+          <!-- Left branch -->
+          <path d="M50 280 Q60 240, 70 200 Q75 180, 80 160" 
+                fill="none" 
+                stroke="#4A4A4A" 
+                stroke-width="1.5"/>
+          
+          <!-- Left leaves -->
+          <path d="M60 270 Q55 265, 50 270 Q55 275, 60 270 Z" fill="#4A4A4A"/>
+          <path d="M65 250 Q60 245, 55 250 Q60 255, 65 250 Z" fill="#4A4A4A"/>
+          <path d="M70 230 Q65 225, 60 230 Q65 235, 70 230 Z" fill="#4A4A4A"/>
+          <path d="M73 210 Q68 205, 63 210 Q68 215, 73 210 Z" fill="#4A4A4A"/>
+          <path d="M76 190 Q71 185, 66 190 Q71 195, 76 190 Z" fill="#4A4A4A"/>
+          <path d="M78 170 Q73 165, 68 170 Q73 175, 78 170 Z" fill="#4A4A4A"/>
+          
+          <!-- Left outer leaves -->
+          <path d="M55 265 Q48 260, 45 268 Q50 272, 55 265 Z" fill="#4A4A4A"/>
+          <path d="M62 245 Q55 240, 52 248 Q57 252, 62 245 Z" fill="#4A4A4A"/>
+          <path d="M68 225 Q61 220, 58 228 Q63 232, 68 225 Z" fill="#4A4A4A"/>
+          <path d="M72 205 Q65 200, 62 208 Q67 212, 72 205 Z" fill="#4A4A4A"/>
+          <path d="M75 185 Q68 180, 65 188 Q70 192, 75 185 Z" fill="#4A4A4A"/>
+        </g>
+        
+        <!-- Laurel Wreath - Right Side -->
+        <g opacity="0.7">
+          <!-- Right branch -->
+          <path d="M230 280 Q220 240, 210 200 Q205 180, 200 160" 
+                fill="none" 
+                stroke="#4A4A4A" 
+                stroke-width="1.5"/>
+          
+          <!-- Right leaves -->
+          <path d="M220 270 Q225 265, 230 270 Q225 275, 220 270 Z" fill="#4A4A4A"/>
+          <path d="M215 250 Q220 245, 225 250 Q220 255, 215 250 Z" fill="#4A4A4A"/>
+          <path d="M210 230 Q215 225, 220 230 Q215 235, 210 230 Z" fill="#4A4A4A"/>
+          <path d="M207 210 Q212 205, 217 210 Q212 215, 207 210 Z" fill="#4A4A4A"/>
+          <path d="M204 190 Q209 185, 214 190 Q209 195, 204 190 Z" fill="#4A4A4A"/>
+          <path d="M202 170 Q207 165, 212 170 Q207 175, 202 170 Z" fill="#4A4A4A"/>
+          
+          <!-- Right outer leaves -->
+          <path d="M225 265 Q232 260, 235 268 Q230 272, 225 265 Z" fill="#4A4A4A"/>
+          <path d="M218 245 Q225 240, 228 248 Q223 252, 218 245 Z" fill="#4A4A4A"/>
+          <path d="M212 225 Q219 220, 222 228 Q217 232, 212 225 Z" fill="#4A4A4A"/>
+          <path d="M208 205 Q215 200, 218 208 Q213 212, 208 205 Z" fill="#4A4A4A"/>
+          <path d="M205 185 Q212 180, 215 188 Q210 192, 205 185 Z" fill="#4A4A4A"/>
+        </g>
+        
+        <!-- Monogram Letters "S & E" -->
+        <text x="140" y="150" 
+              font-family="Great Vibes, cursive" 
+              font-size="90" 
+              fill="#4A4A4A" 
+              text-anchor="middle"
+              font-weight="400">S</text>
+        
+        <text x="140" y="220" 
+              font-family="Great Vibes, cursive" 
+              font-size="70" 
+              fill="#4A4A4A" 
+              text-anchor="middle"
+              font-weight="400">&amp;</text>
+        
+        <text x="140" y="270" 
+              font-family="Great Vibes, cursive" 
+              font-size="90" 
+              fill="#4A4A4A" 
+              text-anchor="middle"
+              font-weight="400">E</text>
+      </svg>
+    </div>
+
+    <!-- WAX SEAL IN MIDDLE -->
+    <div class="wax-seal-container">
+      <div class="wax-seal">
+        <div class="seal-pattern">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Floral wreath pattern inside seal -->
+            <circle cx="50" cy="50" r="35" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+            <circle cx="50" cy="50" r="25" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+            
+            <!-- Small flowers -->
+            <circle cx="50" cy="20" r="3" fill="rgba(255,255,255,0.2)"/>
+            <circle cx="50" cy="80" r="3" fill="rgba(255,255,255,0.2)"/>
+            <circle cx="20" cy="50" r="3" fill="rgba(255,255,255,0.2)"/>
+            <circle cx="80" cy="50" r="3" fill="rgba(255,255,255,0.2)"/>
+            
+            <!-- Leaves -->
+            <path d="M30 30 Q35 35, 30 40 Q25 35, 30 30 Z" fill="rgba(255,255,255,0.15)"/>
+            <path d="M70 30 Q75 35, 70 40 Q65 35, 70 30 Z" fill="rgba(255,255,255,0.15)"/>
+            <path d="M30 70 Q35 75, 30 80 Q25 75, 30 70 Z" fill="rgba(255,255,255,0.15)"/>
+            <path d="M70 70 Q75 75, 70 80 Q65 75, 70 70 Z" fill="rgba(255,255,255,0.15)"/>
+          </svg>
         </div>
       </div>
     </div>
+
+    <!-- TAP TO OPEN BUTTON -->
+    <button class="tap-to-open" id="tapToOpen">Tap to open</button>
+
+    <!-- Envelope flap -->
     <div class="envelope-flap"></div>
-    <div class="stamp">
-      <div class="stamp-image">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
-        </svg>
-      </div>
-      <div class="stamp-value">FOREVER</div>
-    </div>
-    <div class="envelope-initials">S & E</div>
-    <div class="wax-seal">
-      <div class="wax-seal-initials">SE</div>
-    </div>
-    <div class="tap-to-open">Tap to Open</div>
   </div>
 </div>
 
@@ -1222,10 +1300,11 @@
   // ===== ENVELOPE OPENING =====
   const envelopeScreen = document.getElementById('envelopeScreen');
   const envelope = document.getElementById('envelope');
+  const tapToOpen = document.getElementById('tapToOpen');
   const invitation = document.getElementById('invitation');
   const body = document.body;
 
-  envelopeScreen.addEventListener('click', () => {
+  function openEnvelope() {
     envelope.classList.add('open');
     body.classList.remove('locked');
 
@@ -1234,6 +1313,12 @@
       invitation.classList.add('visible');
       window.scrollTo(0, 0);
     }, 1800);
+  }
+
+  envelopeScreen.addEventListener('click', openEnvelope);
+  tapToOpen.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openEnvelope();
   });
 
   // ===== COUNTDOWN TIMER =====
@@ -1276,14 +1361,11 @@
     const lastName = document.getElementById('lastName').value;
     const attendance = document.querySelector('input[name="attendance"]:checked').value;
 
-    // Open Google Sheets link in new tab so the response is recorded
     const googleSheetsLink = 'https://docs.google.com/spreadsheets/d/1_tAtoUbUrXc9vJyWmnHmU0OvEkazF1-_uAedhcTmoHY/edit?gid=0#gid=0';
 
-    // Show success message
     rsvpForm.style.display = 'none';
     formSuccess.classList.add('visible');
 
-    // Open the Google Sheets link so you can see the response
     setTimeout(() => {
       window.open(googleSheetsLink, '_blank');
     }, 1500);
