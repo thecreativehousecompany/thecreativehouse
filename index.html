@@ -1,746 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
-<title>Luxury Wedding Invitation</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap"
-      rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: #F8F8F8;
-  overflow: hidden;
-}
-
-/* FULL SCREEN ENVELOPE */
-
-.wedding-envelope {
-
-  position: fixed;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  background: linear-gradient(
-    180deg,
-    #FAFAFA 0%,
-    #F5F5F5 40%,
-    #FFFFFF 100%
-  );
-
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-
-  z-index: 9999;
-
-  transition: opacity 1s ease;
-
-}
-
-/* EMBOSSED FLORAL PATTERNS - LEFT */
-
-.floral-left {
-
-  position: absolute;
-  top: 50%;
-  left: -5%;
-
-  transform: translateY(-50%);
-
-  width: 45%;
-  height: 60%;
-
-  opacity: 0.35;
-
-  pointer-events: none;
-
-}
-
-/* EMBOSSED FLORAL PATTERNS - RIGHT */
-
-.floral-right {
-
-  position: absolute;
-  top: 50%;
-  right: -5%;
-
-  transform: translateY(-50%) scaleX(-1);
-
-  width: 45%;
-  height: 60%;
-
-  opacity: 0.35;
-
-  pointer-events: none;
-
-}
-
-/* ORNATE FRAME CONTAINER */
-
-.ornate-frame-container {
-
-  position: relative;
-
-  width: 220px;
-  height: 280px;
-
-  margin-top: -120px;
-
-  z-index: 3;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  transition: opacity .6s ease;
-
-}
-
-/* ORNATE OVAL FRAME SVG */
-
-.ornate-frame {
-
-  position: absolute;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-}
-
-/* MONOGRAM INSIDE FRAME */
-
-.frame-monogram {
-
-  position: relative;
-  z-index: 2;
-
-  font-family: 'Pinyon Script', cursive;
-
-  font-size: 72px;
-
-  color: #2C2C2C;
-
-  letter-spacing: -4px;
-
-  margin-top: -10px;
-
-}
-
-/* SILVER WAX SEAL */
-
-.wax-seal-container {
-
-  position: relative;
-
-  width: 160px;
-  height: 160px;
-
-  margin-top: 30px;
-
-  z-index: 5;
-
-  transition: all .8s ease;
-
-}
-
-/* WAX SEAL BUTTON */
-
-.wax-seal {
-
-  position: relative;
-
-  width: 100%;
-  height: 100%;
-
-  border: none;
-
-  background: transparent;
-
-  cursor: pointer;
-
-  padding: 0;
-
-  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.18));
-
-}
-
-/* WAX SEAL SVG */
-
-.wax-seal svg {
-
-  width: 100%;
-  height: 100%;
-
-}
-
-/* TAP TO OPEN */
-
-.tap-open {
-
-  position: absolute;
-
-  bottom: 12%;
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  background: transparent;
-
-  border: none;
-
-  padding: 15px 30px;
-
-  font-family: Georgia, serif;
-
-  font-size: 13px;
-
-  letter-spacing: 6px;
-
-  white-space: nowrap;
-
-  color: #888888;
-
-  cursor: pointer;
-
-  z-index: 5;
-
-  animation: gentlePulse 2.5s infinite;
-
-  transition: opacity .6s ease;
-
-}
-
-@keyframes gentlePulse {
-
-  0%, 100% {
-    opacity: 1;
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#FFFFFF;font-family:'Cormorant Garamond',Georgia,serif;color:#4A4A4A}
+
+  /* lock scrolling until the invitation is opened */
+  body:has(#open:not(:checked)){overflow:hidden}
+
+  /* hidden switch that opens the invitation (no JavaScript) */
+  #open{position:absolute;opacity:0;pointer-events:none}
+
+  /* ================= OPENING SCREEN ================= */
+  .cover{
+    position:fixed;inset:0;z-index:100;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:#FFFFFF;
+    transition:opacity 1s ease 1s,visibility 1s ease 1s;
   }
 
-  50% {
-    opacity: .4;
+  /* your Canva design */
+  .design{
+    position:relative;
+    width:min(100vw,86vh);
+    aspect-ratio:1 / 1;           /* your Canva design is square */
+    transition:transform 1.4s cubic-bezier(.7,0,.3,1),opacity 1.2s ease .2s;
   }
+  .design iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
-}
-
-/* ENVELOPE OPENING ANIMATION */
-
-.wedding-envelope.opened .wax-seal-container {
-
-  transform: translateY(40px) scale(1.1);
-
-  opacity: 0;
-
-}
-
-.wedding-envelope.opened .ornate-frame-container {
-
-  opacity: 0;
-
-  transform: translateY(-30px);
-
-}
-
-.wedding-envelope.opened .tap-open {
-
-  opacity: 0;
-
-  animation: none;
-
-}
-
-.wedding-envelope.opened .floral-left,
-.wedding-envelope.opened .floral-right {
-
-  opacity: 0;
-
-  transition: opacity 1s ease;
-
-}
-
-.wedding-envelope.finished {
-
-  opacity: 0;
-
-  pointer-events: none;
-
-}
-
-/* MAIN INVITATION */
-
-#invitation {
-
-  min-height: 100vh;
-
-  background: #FAF9F6;
-
-  padding: 100px 20px;
-
-  text-align: center;
-
-  color: #656565;
-
-  display: none;
-
-}
-
-#invitation.visible {
-
-  display: block;
-
-  animation: revealInvitation 1.5s ease;
-
-}
-
-#invitation h1 {
-
-  font-family: 'Pinyon Script', cursive;
-
-  font-size: clamp(55px, 12vw, 100px);
-
-  font-weight: normal;
-
-}
-
-#invitation p {
-
-  font-family: Georgia, serif;
-
-  font-size: 15px;
-
-  letter-spacing: 3px;
-
-}
-
-@keyframes revealInvitation {
-
-  from {
-    opacity: 0;
+  /* "Tap to open" text */
+  .tap{
+    margin-top:-6vh;
+    position:relative;z-index:2;
+    font-size:clamp(13px,2.2vw,18px);
+    letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;
+    color:#8E8E8E;
+    animation:pulse 2.2s ease-in-out infinite;
+    transition:opacity .4s ease;
   }
+  .tap::after{content:"";display:block;width:40px;height:1px;margin:10px auto 0;background:#BDBDBD}
+  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
 
-  to {
-    opacity: 1;
+  /* invisible layer on top, so a tap anywhere opens the invitation
+     (otherwise the Canva frame would catch the tap) */
+  .tap-area{position:absolute;inset:0;z-index:3;cursor:pointer}
+
+  /* ---- opening animation ---- */
+  #open:checked ~ .cover{opacity:0;visibility:hidden}
+  #open:checked ~ .cover .design{transform:scale(1.15) translateY(-4%);opacity:0}
+  #open:checked ~ .cover .tap{animation:none;opacity:0}
+
+  /* ================= AFTER IT OPENS ================= */
+  main{opacity:0;transition:opacity 1.2s ease 1.3s}
+  #open:checked ~ main{opacity:1}
+
+  .next{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+  .next p{font-size:22px;font-style:italic;color:#9A9A9A}
+
+  @media (max-aspect-ratio:3/4){
+    .design{width:100vw}
+    .tap{margin-top:2vh}
   }
-
-}
-
-/* MOBILE DESIGN */
-
-@media (max-width: 600px) {
-
-  .ornate-frame-container {
-
-    width: 180px;
-    height: 230px;
-
-    margin-top: -90px;
-
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition-duration:.01s !important;transition-delay:0s !important}
   }
-
-  .frame-monogram {
-
-    font-size: 58px;
-
-  }
-
-  .wax-seal-container {
-
-    width: 130px;
-    height: 130px;
-
-    margin-top: 20px;
-
-  }
-
-  .tap-open {
-
-    font-size: 11px;
-
-    letter-spacing: 4px;
-
-  }
-
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-
-  * {
-
-    animation: none !important;
-
-    transition: none !important;
-
-  }
-
-}
-
 </style>
 </head>
-
 <body>
 
-<!-- ENVELOPE OPENING -->
+<input type="checkbox" id="open">
 
-<div class="wedding-envelope" id="opening">
+<!-- ================= OPENING SCREEN ================= -->
+<div class="cover">
 
-  <!-- LEFT FLORAL EMBOSSED PATTERN -->
-  <svg class="floral-left" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <filter id="emboss-left">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
-        <feSpecularLighting in="blur" surfaceScale="3" specularConstant="0.6" specularExponent="15" result="spec">
-          <fePointLight x="-100" y="-100" z="200"/>
-        </feSpecularLighting>
-        <feComposite in="spec" in2="SourceAlpha" operator="in" result="specOut"/>
-        <feMerge>
-          <feMergeNode in="SourceGraphic"/>
-          <feMergeNode in="specOut"/>
-        </feMerge>
-      </filter>
-    </defs>
-    <g filter="url(#emboss-left)" fill="none" stroke="#D0D0D0" stroke-width="1.5" opacity="0.7">
-      <!-- Main curved branch -->
-      <path d="M 380 150 Q 300 100 220 120 Q 150 140 100 180 Q 60 210 40 250" stroke-width="2"/>
-      <!-- Secondary branch -->
-      <path d="M 300 120 Q 250 80 180 90 Q 120 100 80 130" stroke-width="1.5"/>
-      <!-- Leaves -->
-      <ellipse cx="280" cy="110" rx="20" ry="10" transform="rotate(-30 280 110)"/>
-      <ellipse cx="240" cy="100" rx="18" ry="9" transform="rotate(-20 240 100)"/>
-      <ellipse cx="200" cy="105" rx="16" ry="8" transform="rotate(-10 200 105)"/>
-      <ellipse cx="160" cy="120" rx="15" ry="8" transform="rotate(5 160 120)"/>
-      <ellipse cx="120" cy="145" rx="14" ry="7" transform="rotate(15 120 145)"/>
-      <ellipse cx="90" cy="170" rx="13" ry="7" transform="rotate(25 90 170)"/>
-      <ellipse cx="65" cy="200" rx="12" ry="6" transform="rotate(35 65 200)"/>
-      <!-- Flowers -->
-      <g transform="translate(260, 105)">
-        <circle cx="0" cy="0" r="8"/>
-        <circle cx="10" cy="-5" r="6"/>
-        <circle cx="-8" cy="-6" r="6"/>
-        <circle cx="5" cy="8" r="6"/>
-        <circle cx="-6" cy="7" r="6"/>
-      </g>
-      <g transform="translate(180, 100)">
-        <circle cx="0" cy="0" r="7"/>
-        <circle cx="9" cy="-4" r="5"/>
-        <circle cx="-7" cy="-5" r="5"/>
-        <circle cx="4" cy="7" r="5"/>
-        <circle cx="-5" cy="6" r="5"/>
-      </g>
-      <g transform="translate(110, 140)">
-        <circle cx="0" cy="0" r="6"/>
-        <circle cx="8" cy="-3" r="5"/>
-        <circle cx="-6" cy="-4" r="5"/>
-        <circle cx="3" cy="6" r="5"/>
-        <circle cx="-4" cy="5" r="5"/>
-      </g>
-      <!-- Small buds -->
-      <circle cx="320" cy="130" r="5"/>
-      <circle cx="140" cy="130" r="4"/>
-      <circle cx="50" cy="230" r="4"/>
-      <!-- Curling vines -->
-      <path d="M 220 120 Q 230 90 250 85 Q 260 83 265 90" stroke-width="1"/>
-      <path d="M 160 120 Q 155 95 140 88 Q 130 85 128 92" stroke-width="1"/>
-      <path d="M 100 180 Q 90 160 75 155 Q 65 153 63 160" stroke-width="1"/>
-    </g>
-  </svg>
-
-  <!-- RIGHT FLORAL EMBOSSED PATTERN -->
-  <svg class="floral-right" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <filter id="emboss-right">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
-        <feSpecularLighting in="blur" surfaceScale="3" specularConstant="0.6" specularExponent="15" result="spec">
-          <fePointLight x="500" y="-100" z="200"/>
-        </feSpecularLighting>
-        <feComposite in="spec" in2="SourceAlpha" operator="in" result="specOut"/>
-        <feMerge>
-          <feMergeNode in="SourceGraphic"/>
-          <feMergeNode in="specOut"/>
-        </feMerge>
-      </filter>
-    </defs>
-    <g filter="url(#emboss-right)" fill="none" stroke="#D0D0D0" stroke-width="1.5" opacity="0.7">
-      <path d="M 380 150 Q 300 100 220 120 Q 150 140 100 180 Q 60 210 40 250" stroke-width="2"/>
-      <path d="M 300 120 Q 250 80 180 90 Q 120 100 80 130" stroke-width="1.5"/>
-      <ellipse cx="280" cy="110" rx="20" ry="10" transform="rotate(-30 280 110)"/>
-      <ellipse cx="240" cy="100" rx="18" ry="9" transform="rotate(-20 240 100)"/>
-      <ellipse cx="200" cy="105" rx="16" ry="8" transform="rotate(-10 200 105)"/>
-      <ellipse cx="160" cy="120" rx="15" ry="8" transform="rotate(5 160 120)"/>
-      <ellipse cx="120" cy="145" rx="14" ry="7" transform="rotate(15 120 145)"/>
-      <ellipse cx="90" cy="170" rx="13" ry="7" transform="rotate(25 90 170)"/>
-      <ellipse cx="65" cy="200" rx="12" ry="6" transform="rotate(35 65 200)"/>
-      <g transform="translate(260, 105)">
-        <circle cx="0" cy="0" r="8"/>
-        <circle cx="10" cy="-5" r="6"/>
-        <circle cx="-8" cy="-6" r="6"/>
-        <circle cx="5" cy="8" r="6"/>
-        <circle cx="-6" cy="7" r="6"/>
-      </g>
-      <g transform="translate(180, 100)">
-        <circle cx="0" cy="0" r="7"/>
-        <circle cx="9" cy="-4" r="5"/>
-        <circle cx="-7" cy="-5" r="5"/>
-        <circle cx="4" cy="7" r="5"/>
-        <circle cx="-5" cy="6" r="5"/>
-      </g>
-      <g transform="translate(110, 140)">
-        <circle cx="0" cy="0" r="6"/>
-        <circle cx="8" cy="-3" r="5"/>
-        <circle cx="-6" cy="-4" r="5"/>
-        <circle cx="3" cy="6" r="5"/>
-        <circle cx="-4" cy="5" r="5"/>
-      </g>
-      <circle cx="320" cy="130" r="5"/>
-      <circle cx="140" cy="130" r="4"/>
-      <circle cx="50" cy="230" r="4"/>
-      <path d="M 220 120 Q 230 90 250 85 Q 260 83 265 90" stroke-width="1"/>
-      <path d="M 160 120 Q 155 95 140 88 Q 130 85 128 92" stroke-width="1"/>
-      <path d="M 100 180 Q 90 160 75 155 Q 65 153 63 160" stroke-width="1"/>
-    </g>
-  </svg>
-
-  <!-- ORNATE FRAME WITH MONOGRAM -->
-  <div class="ornate-frame-container">
-    <svg class="ornate-frame" viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="frame-shadow">
-          <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.15"/>
-        </filter>
-      </defs>
-      <g filter="url(#frame-shadow)" fill="none" stroke="#3A3A3A" stroke-width="1.2">
-        <!-- Outer ornate border -->
-        <path d="M 110 15 
-                 C 130 15, 145 20, 155 30
-                 C 160 25, 168 22, 172 28
-                 C 176 34, 172 42, 165 45
-                 C 175 55, 180 70, 180 90
-                 C 180 110, 175 125, 165 135
-                 C 172 138, 176 146, 172 152
-                 C 168 158, 160 155, 155 150
-                 C 145 160, 130 165, 110 165
-                 C 90 165, 75 160, 65 150
-                 C 60 155, 52 158, 48 152
-                 C 44 146, 48 138, 55 135
-                 C 45 125, 40 110, 40 90
-                 C 40 70, 45 55, 55 45
-                 C 48 42, 44 34, 48 28
-                 C 52 22, 60 25, 65 30
-                 C 75 20, 90 15, 110 15 Z" 
-              stroke-width="1.5"/>
-        
-        <!-- Inner oval -->
-        <ellipse cx="110" cy="90" rx="55" ry="70" stroke-width="1.5"/>
-        <ellipse cx="110" cy="90" rx="50" ry="65" stroke-width="0.8"/>
-        
-        <!-- Top ornament -->
-        <path d="M 110 15 C 105 8, 100 5, 95 8 C 100 3, 108 2, 110 5 C 112 2, 120 3, 125 8 C 120 5, 115 8, 110 15" stroke-width="1"/>
-        <path d="M 95 8 C 90 12, 88 18, 90 22 C 87 18, 86 12, 90 8" stroke-width="0.8"/>
-        <path d="M 125 8 C 130 12, 132 18, 130 22 C 133 18, 134 12, 130 8" stroke-width="0.8"/>
-        
-        <!-- Bottom ornament -->
-        <path d="M 110 165 C 105 172, 100 175, 95 172 C 100 177, 108 178, 110 175 C 112 178, 120 177, 125 172 C 120 175, 115 172, 110 165" stroke-width="1"/>
-        <path d="M 95 172 C 90 168, 88 162, 90 158 C 87 162, 86 168, 90 172" stroke-width="0.8"/>
-        <path d="M 125 172 C 130 168, 132 162, 130 158 C 133 162, 134 168, 130 172" stroke-width="0.8"/>
-        
-        <!-- Side flourishes left -->
-        <path d="M 40 90 C 32 85, 28 80, 30 75 C 32 72, 36 73, 38 76" stroke-width="0.8"/>
-        <path d="M 40 90 C 32 95, 28 100, 30 105 C 32 108, 36 107, 38 104" stroke-width="0.8"/>
-        <path d="M 55 45 C 48 38, 44 32, 46 28" stroke-width="0.8"/>
-        <path d="M 55 135 C 48 142, 44 148, 46 152" stroke-width="0.8"/>
-        
-        <!-- Side flourishes right -->
-        <path d="M 180 90 C 188 85, 192 80, 190 75 C 188 72, 184 73, 182 76" stroke-width="0.8"/>
-        <path d="M 180 90 C 188 95, 192 100, 190 105 C 188 108, 184 107, 182 104" stroke-width="0.8"/>
-        <path d="M 165 45 C 172 38, 176 32, 174 28" stroke-width="0.8"/>
-        <path d="M 165 135 C 172 142, 176 148, 174 152" stroke-width="0.8"/>
-        
-        <!-- Decorative dots -->
-        <circle cx="110" cy="22" r="2" fill="#3A3A3A"/>
-        <circle cx="110" cy="158" r="2" fill="#3A3A3A"/>
-        <circle cx="42" cy="90" r="1.5" fill="#3A3A3A"/>
-        <circle cx="178" cy="90" r="1.5" fill="#3A3A3A"/>
-        
-        <!-- Corner scrolls -->
-        <path d="M 65 30 C 60 28, 56 30, 55 34 C 54 38, 56 42, 60 44" stroke-width="0.8"/>
-        <path d="M 155 30 C 160 28, 164 30, 165 34 C 166 38, 164 42, 160 44" stroke-width="0.8"/>
-        <path d="M 65 150 C 60 152, 56 150, 55 146 C 54 142, 56 138, 60 136" stroke-width="0.8"/>
-        <path d="M 155 150 C 160 152, 164 150, 165 146 C 166 142, 164 138, 160 136" stroke-width="0.8"/>
-      </g>
-    </svg>
-    <span class="frame-monogram">SE</span>
+  <div class="design">
+    <!-- Paste your Canva EMBED link between the quotes below
+         (Canva → Share → More → Embed → copy the "Smart embed link") -->
+    <iframe
+      src="PASTE-YOUR-CANVA-EMBED-LINK-HERE"
+      title="Wedding invitation envelope"
+      loading="eager"
+      allowfullscreen
+      allow="fullscreen">
+    </iframe>
   </div>
 
-  <!-- SILVER WAX SEAL WITH HEART -->
-  <div class="wax-seal-container">
-    <button class="wax-seal"
-            type="button"
-            onclick="openInvitation()"
-            aria-label="Open wedding invitation">
-      <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="sealGrad" cx="40%" cy="35%" r="60%">
-            <stop offset="0%" stop-color="#E8E8E8"/>
-            <stop offset="25%" stop-color="#D0D0D0"/>
-            <stop offset="50%" stop-color="#B8B8B8"/>
-            <stop offset="75%" stop-color="#999999"/>
-            <stop offset="100%" stop-color="#7A7A7A"/>
-          </radialGradient>
-          <radialGradient id="innerGrad" cx="45%" cy="40%" r="55%">
-            <stop offset="0%" stop-color="#F0F0F0"/>
-            <stop offset="30%" stop-color="#D8D8D8"/>
-            <stop offset="60%" stop-color="#B0B0B0"/>
-            <stop offset="100%" stop-color="#888888"/>
-          </radialGradient>
-          <radialGradient id="heartGrad" cx="40%" cy="35%" r="60%">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="30%" stop-color="#E0E0E0"/>
-            <stop offset="60%" stop-color="#B0B0B0"/>
-            <stop offset="100%" stop-color="#808080"/>
-          </radialGradient>
-          <filter id="sealShadow">
-            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.2"/>
-          </filter>
-          <filter id="heartEmboss">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="blur"/>
-            <feSpecularLighting in="blur" surfaceScale="4" specularConstant="0.8" specularExponent="20" result="spec">
-              <fePointLight x="60" y="40" z="150"/>
-            </feSpecularLighting>
-            <feComposite in="spec" in2="SourceAlpha" operator="in" result="specOut"/>
-            <feMerge>
-              <feMergeNode in="SourceGraphic"/>
-              <feMergeNode in="specOut"/>
-            </feMerge>
-          </filter>
-        </defs>
-        <g filter="url(#sealShadow)">
-          <!-- Outer wax shape (organic blob) -->
-          <path d="M 80 10 
-                   C 100 8, 120 15, 130 30
-                   C 140 45, 145 65, 140 85
-                   C 135 105, 125 120, 110 135
-                   C 95 148, 75 152, 55 148
-                   C 35 144, 20 130, 15 110
-                   C 10 90, 12 70, 20 50
-                   C 28 30, 45 18, 65 12
-                   C 70 10, 75 10, 80 10 Z" 
-                fill="url(#sealGrad)" 
-                stroke="#888" 
-                stroke-width="0.5"/>
-          
-          <!-- Inner circle ring -->
-          <circle cx="80" cy="80" r="52" fill="url(#innerGrad)" stroke="#999" stroke-width="1"/>
-          <circle cx="80" cy="80" r="48" fill="none" stroke="#AAA" stroke-width="0.8"/>
-          <circle cx="80" cy="80" r="44" fill="none" stroke="#CCC" stroke-width="0.5"/>
-          
-          <!-- Heart shape -->
-          <g filter="url(#heartEmboss)">
-            <path d="M 80 110 
-                     C 80 110, 55 90, 55 75
-                     C 55 65, 62 58, 70 58
-                     C 75 58, 78 62, 80 66
-                     C 82 62, 85 58, 90 58
-                     C 98 58, 105 65, 105 75
-                     C 105 90, 80 110, 80 110 Z" 
-                  fill="url(#heartGrad)" 
-                  stroke="#999" 
-                  stroke-width="0.8"/>
-          </g>
-          
-          <!-- Highlight on seal -->
-          <ellipse cx="65" cy="55" rx="20" ry="12" fill="white" opacity="0.15" transform="rotate(-20 65 55)"/>
-        </g>
-      </svg>
-    </button>
-  </div>
+  <div class="tap">Tap to open</div>
 
-  <!-- TAP TO OPEN -->
-  <button class="tap-open"
-          type="button"
-          onclick="openInvitation()">
-
-    TAP TO OPEN
-
-  </button>
-
+  <label class="tap-area" for="open" aria-label="Tap to open the invitation"></label>
 </div>
 
-<!-- MAIN WEDDING INVITATION -->
-
-<main id="invitation">
-
-  <h1>Simon &amp; Elen</h1>
-
-  <p>TOGETHER WITH OUR FAMILIES</p>
-
-  <p>JUNE 1, 2030</p>
-
+<!-- ================= AFTER IT OPENS ================= -->
+<main>
+  <section class="next">
+    <!-- The rest of the invitation will go here -->
+    <p>The rest of the invitation will go here.</p>
+  </section>
 </main>
-
-<script>
-
-const opening = document.getElementById("opening");
-
-const invitation = document.getElementById("invitation");
-
-let opened = false;
-
-document.body.style.overflow = "hidden";
-
-invitation.style.display = "none";
-
-function openInvitation() {
-
-  if (opened) return;
-
-  opened = true;
-
-  opening.classList.add("opened");
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  setTimeout(function() {
-
-    opening.classList.add("finished");
-
-    setTimeout(function() {
-
-      opening.style.display = "none";
-
-      document.body.style.overflow = "";
-
-      invitation.style.display = "block";
-
-      invitation.classList.add("visible");
-
-      window.scrollTo(0, 0);
-
-    }, reducedMotion ? 0 : 1000);
-
-  }, reducedMotion ? 0 : 1500);
-
-}
-
-</script>
 
 </body>
 </html>
